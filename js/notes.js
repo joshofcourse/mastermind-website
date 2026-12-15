@@ -7,6 +7,11 @@
 // "Save file" and "Copy" still export the notes by hand.
 // To remove the tool, delete this file and its <script> tag on each page.
 (function () {
+  // Only for local review: opened from disk or from a local server. On a
+  // published page the tool stays off.
+  var host = location.hostname;
+  if (location.protocol !== 'file:' && host !== 'localhost' && host !== '127.0.0.1') return;
+
   var KEY = 'mastermind-notes';
   var PAGE = (location.pathname.split('/').pop() || 'index.html');
   var notes = load();
