@@ -1,4 +1,4 @@
-// WebGL glitch for headings marked [data-glitch].
+// WebGL glitch for the large display headings (Special, XXL, XL, L) and anything marked [data-glitch].
 //
 // Each time you scroll down onto the heading its text is drawn, line for line, into a
 // canvas laid exactly over it. A fragment shader then reveals it left to right:
@@ -9,7 +9,8 @@
 // No libraries. If WebGL is unavailable, or the visitor prefers reduced motion,
 // the heading is simply left as normal text.
 (function () {
-  var els = document.querySelectorAll('[data-glitch]');
+  // Every heading set in Display Special, XXL, XL or L gets it, plus anything marked by hand.
+  var els = document.querySelectorAll('[data-glitch], :is(h1, h2, h3, h4, h5, h6):is(.display-special, .display-xxl, .display-xl, .display-l)');
   if (!els.length || !('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 

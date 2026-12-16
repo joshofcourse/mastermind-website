@@ -225,27 +225,67 @@
   </div>
 </div></div>
   </section>
-  <section class="section fd-stories" id="stories">
-    <div class="section-head">
+  <section class="fd-stories" id="stories">
+    <div class="fd-stories__head" data-stack-head>
       <p class="body-s bold upper">Client success stories</p>
-      <h2 class="display-l upper">The mastermind difference</h2>
+      <h2 class="display-xxl upper">The mastermind difference</h2>
     </div>
-    <div class="panel panel--soft story">
-      <div class="story__case">
-        <img src="img/sourcegraph.png" alt="Sourcegraph" width="246" height="44">
-        <div class="placeholder" style="height:254px"><span style="max-width:260px">(David to provide copy/extra details on what’s needed for client case studies)</span></div>
-        <a class="btn" href="contact.html">
-  <span>Speak to a mastermind</span>
-  </a>
-      </div>
-      <figure class="story__quote">
-        <blockquote class="body-l">“Mastermind showed unmatched ISO expertise leading up to the initial certification of our management system. Incorporating activities from a parallel SOC 2 exam, the auditors led a rigorous assessment executed with absolute professionalism.”</blockquote>
-        <figcaption class="person" style="text-box:none; gap:13px">
-          <span class="person__avatar" style="width:44px; height:44px"></span>
-          <div><p class="body-m">Dora Neumeier</p><p class="body-xxs upper">Compliance lead</p></div>
-        </figcaption>
-      </figure>
-    </div>
+    <ol class="fd-stories__list" data-stack>
+      <li class="story">
+        <div class="story__rail"><article class="story__card">
+          <div class="story__side">
+            <div class="story__client">
+              <img src="img/logo-whistic.svg" alt="Whistic" width="192" height="58">
+              <p class="body-s">The AI-first third-party risk platform trusted by thousands of companies and chosen by Mastercard to power Risk Recon Assessments.</p>
+            </div>
+            <p class="body-xs story__news">Whistic achieves ISO 42001 certification, setting new standard for responsible AI in third-party risk management - <a href="news-article.html">Read <span class="arrow">↗︎</span></a></p>
+          </div>
+          <figure class="story__quote">
+            <blockquote class="display-s">“We vet AI risk for our customers every day, so our own AI program had to hold up to that scrutiny. Mastermind brought a level of rigor that prepared us for the hard questions our customers ask.”</blockquote>
+            <figcaption class="story__person">
+              <img src="img/person-chris-honda.png" alt="" width="72" height="72">
+              <div><p class="body-xl bold">Chris Honda</p><p class="body-m">VP of Security, Risk &amp; Compliance, Whistic</p></div>
+            </figcaption>
+          </figure>
+        </article></div>
+      </li>
+      <li class="story">
+        <div class="story__rail"><article class="story__card">
+          <div class="story__side">
+            <div class="story__client">
+              <img src="img/logo-bcg.svg" alt="Boston Consulting Group" width="201" height="43">
+              <p class="body-s">Global management consulting leader with offices on six continents.</p>
+            </div>
+            <p class="body-xs story__news">BCG among first 100 organizations globally certified for ISO/IEC 42001 - <a href="news-article.html">Read <span class="arrow">↗︎</span></a></p>
+          </div>
+          <figure class="story__quote">
+            <blockquote class="display-s">“Our clients expect us to hold ourselves to the standards we help them meet. Mastermind examined our AI management system across offices on six continents with the depth that work deserves, and our certification carries real weight with every client who asks.”</blockquote>
+            <figcaption class="story__person">
+              <img src="img/person-rohail-babar.png" alt="" width="72" height="72">
+              <div><p class="body-xl bold">Rohail Babar</p><p class="body-m">Global Senior Director, Security Audit Verification &amp; Enablement, BCG</p></div>
+            </figcaption>
+          </figure>
+        </article></div>
+      </li>
+      <li class="story">
+        <div class="story__rail"><article class="story__card">
+          <div class="story__side">
+            <div class="story__client">
+              <img src="img/logo-sierra.svg" alt="Sierra" width="178" height="58">
+              <p class="body-s">Enterprise AI agent platform that went from launch to $100M ARR in seven quarters and $400M in two and a half years, a ramp that reset expectations for how fast enterprise software can grow.</p>
+            </div>
+            <p class="body-xs story__news">Sierra is now ISO 42001 and ISO 27001 certified - <a href="news-article.html">Read <span class="arrow">↗︎</span></a></p>
+          </div>
+          <figure class="story__quote">
+            <blockquote class="display-s">“Our customers put AI agents in front of their own customers, so they need proof that we govern AI responsibly. Mastermind gave us an accredited, independent answer to that question.”</blockquote>
+            <figcaption class="story__person">
+              <img src="img/person-akhila-chitiprolu.png" alt="" width="72" height="72">
+              <div><p class="body-xl bold">Akhila Chitiprolu</p><p class="body-m">Head of Security Foundations &amp; GRC, Sierra</p></div>
+            </figcaption>
+          </figure>
+        </article></div>
+      </li>
+    </ol>
   </section>
 </main>
     <div class="footer-wrap" data-footer>
@@ -279,9 +319,10 @@
               <nav class="footer__nav body-s medium upper" aria-label="Footer">
                 <ul>
                   <li><a href="quality.html">Quality</a></li>
-                  <li><a href="#">Appeals &amp; complaints</a></li>
-                  <li><a href="#">Terms</a></li>
-                  <li><a href="#">Privacy</a></li>
+                  <li><a href="appeals.html">Appeals &amp; complaints</a></li>
+                  <li><a href="terms.html">Terms</a></li>
+                  <li><a href="privacy.html">Privacy</a></li>
+                  <li><a href="responsible-ai.html">Responsible AI</a></li>
                 </ul>
                 <ul>
                   <li><a href="training.html">Training</a></li>
@@ -304,6 +345,8 @@
   </div>
   
     <script src="js/main.js" defer></script>
+  
+    <script src="js/glitch.js" defer></script>
     <script src="js/noise.js" defer></script>
     <script src="js/pages.js" defer></script>
     <script src="js/notes.js" defer></script>

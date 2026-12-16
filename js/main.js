@@ -222,3 +222,138 @@
     last = i; img.src = 'img/' + ICONS[i] + '.svg';
   });
 })();
+
+// Stacking cards ([data-stack]). The stacking itself is CSS (sticky cards inside clipping
+// boxes, see .fd-stories in styles.css), so it tracks the scroll exactly. This only measures
+// the cards, eases the scale of a card as the next one slides over it and glitches its contents
+// in step with the scroll, and hides the heading ([data-stack-head]) once the first card is covering it.
+(function () {
+  var lists = document.querySelectorAll('[data-stack]');
+  if (!lists.length) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wide = window.matchMedia('(min-width: 901px)');
+
+  // One shared SVG filter for the glitch, built to look like the heading glitch (js/glitch.js):
+  // wide and narrow bands of the whole card jump sideways, a soft wobble runs through it, and
+  // red and blue ghost copies fringe both the card's edges and its text, with the real colours on top.
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.setAttribute('aria-hidden', 'true');
+  svg.style.position = 'absolute';
+  var FLAT = '<feFuncG type="linear" slope="0" intercept="0.5"/><feFuncA type="linear" slope="0" intercept="1"/>';   // no vertical movement, solid map
+  svg.innerHTML =
+    '<filter id="stack-glitch" x="-20%" y="0" width="140%" height="100%" color-interpolation-filters="sRGB">' +
+      // Noise that only varies down the page = horizontal bands. Wide bands: about half of them jump.
+      '<feTurbulence type="fractalNoise" baseFrequency="0.0001 0.03" numOctaves="1" seed="1" result="nWide"/>' +
+      '<feComponentTransfer in="nWide" result="wide"><feFuncR type="discrete" tableValues="0.5 0.5 0.9 0.1 0.5 0.75 0.3 0.6 0.5 0.5"/>' + FLAT + '</feComponentTransfer>' +
+      // Narrow bands: fewer jump, and not as far.
+      '<feTurbulence type="fractalNoise" baseFrequency="0.0001 0.11" numOctaves="1" seed="2" result="nThin"/>' +
+      '<feComponentTransfer in="nThin" result="thin"><feFuncR type="discrete" tableValues="0.5 0.5 0.5 0.26 0.5 0.5 0.74 0.5 0.5 0.5"/>' + FLAT + '</feComponentTransfer>' +
+      '<feComposite in="wide" in2="thin" operator="arithmetic" k1="0" k2="1" k3="1" k4="-0.5" result="bands"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="bands" scale="0" xChannelSelector="R" yChannelSelector="G" result="jumped"/>' +
+      // The soft wobble.
+      '<feTurbulence type="fractalNoise" baseFrequency="0.0001 0.012" numOctaves="1" seed="3" result="nSoft"/>' +
+      '<feComponentTransfer in="nSoft" result="soft">' + FLAT + '</feComponentTransfer>' +
+      '<feDisplacementMap in="jumped" in2="soft" scale="0" xChannelSelector="R" yChannelSelector="G" result="moved"/>' +
+      // Red and blue ghosts (the heading glitch's colours) of the card itself, pushed out either side.
+      '<feColorMatrix in="moved" type="matrix" values="0 0 0 0 1  0 0 0 0 0.29  0 0 0 0 0.11  0 0 0 1 0" result="red"/>' +
+      '<feOffset in="red" dx="0" result="redShift"/>' +
+      '<feColorMatrix in="moved" type="matrix" values="0 0 0 0 0.13  0 0 0 0 0.22  0 0 0 0 1  0 0 0 1 0" result="blue"/>' +
+      '<feOffset in="blue" dx="0" result="blueShift"/>' +
+      // The same ghosts for what is light on the card (text, logo, photo): its brightness becomes a mask.
+      '<feColorMatrix in="moved" type="luminanceToAlpha" result="lum"/>' +
+      '<feComponentTransfer in="lum" result="light"><feFuncA type="linear" slope="1.5" intercept="-0.2"/></feComponentTransfer>' +
+      '<feColorMatrix in="light" type="matrix" values="0 0 0 0 1  0 0 0 0 0.29  0 0 0 0 0.11  0 0 0 1 0" result="redInk"/>' +
+      '<feOffset in="redInk" dx="0" result="redInkShift"/>' +
+      '<feColorMatrix in="light" type="matrix" values="0 0 0 0 0.13  0 0 0 0 0.22  0 0 0 0 1  0 0 0 1 0" result="blueInk"/>' +
+      '<feOffset in="blueInk" dx="0" result="blueInkShift"/>' +
+      '<feComposite in="moved" in2="light" operator="in" result="lightTop"/>' +
+      '<feMerge><feMergeNode in="redShift"/><feMergeNode in="blueShift"/><feMergeNode in="moved"/>' +
+        '<feMergeNode in="redInkShift"/><feMergeNode in="blueInkShift"/><feMergeNode in="lightTop"/></feMerge>' +
+    '</filter>';
+  document.body.appendChild(svg);
+  var fNoise = svg.querySelectorAll('feTurbulence'), fMove = svg.querySelectorAll('feDisplacementMap');
+  var fShift = svg.querySelectorAll('feOffset');
+
+  // The glitch runs on scroll energy: every pixel scrolled adds to it, and it drains away
+  // over about a third of a second once scrolling stops. Fast scrolling = extreme, stopped = clean.
+  var energy = 0, lastY = window.scrollY, running = false, frameNo = 0;
+  function glitchFrame() {
+    energy *= 0.86;
+    if (energy < 0.01) energy = 0;
+    frameNo++;
+    if (frameNo % 6 === 0) {                                   // new bands about ten times a second, like the heading
+      fNoise[0].setAttribute('seed', 1 + Math.floor(Math.random() * 97));
+      fNoise[1].setAttribute('seed', 1 + Math.floor(Math.random() * 97));
+    }
+    fNoise[2].setAttribute('seed', 1 + Math.floor(frameNo / 3) % 97);
+    fMove[0].setAttribute('scale', (420 * energy).toFixed(1));  // bands jump up to about 170px either way
+    fMove[1].setAttribute('scale', (110 * energy).toFixed(1));  // wobble
+    var split = (4 + 24 * energy) * Math.min(1, energy * 8);
+    fShift[0].setAttribute('dx', (-split).toFixed(2)); fShift[1].setAttribute('dx', (split * 1.15).toFixed(2));   // card edges
+    fShift[2].setAttribute('dx', (-split).toFixed(2)); fShift[3].setAttribute('dx', (split * 1.15).toFixed(2));   // text
+    if (energy > 0) requestAnimationFrame(glitchFrame);
+    else { running = false; document.dispatchEvent(new Event('stack-settle')); }
+  }
+  if (!reduce) window.addEventListener('scroll', function () {
+    var y = window.scrollY;
+    energy = Math.min(1, energy + Math.abs(y - lastY) / 90);
+    lastY = y;
+    if (!running) { running = true; requestAnimationFrame(glitchFrame); }
+  }, { passive: true });
+  lists.forEach(function (list) {
+    var items = Array.prototype.slice.call(list.children);
+    var cards = items.map(function (item) { return item.querySelector('.story__card'); });
+    var head = list.parentNode.querySelector('[data-stack-head]');
+    var stick = 0, slot = 0, gap = 0, stacked = false, ticking = false;
+
+    function measure() {
+      var vh = window.innerHeight;
+      // Natural card heights first, with the stacking switched off.
+      list.classList.remove('is-stacked');
+      list.style.removeProperty('--slot'); list.style.removeProperty('--tail');
+      stacked = wide.matches;
+      if (stacked) {
+        slot = 0;
+        cards.forEach(function (card) { slot = Math.max(slot, card.offsetHeight); });
+        gap = parseFloat(getComputedStyle(list).rowGap) || 0;
+        // Centre the cards; a card taller than the space under the nav sits just below the nav instead.
+        stick = Math.max(96, Math.round((vh - slot) / 2));
+        list.style.setProperty('--slot', slot + 'px');
+        list.style.setProperty('--stick', stick + 'px');
+        // Room under the list, so the section's end meets the bottom of the viewport just as
+        // the last card reaches the middle. Until then the heading stays pinned.
+        list.style.setProperty('--tail', Math.max(0, vh - stick - slot) + 'px');
+        list.classList.add('is-stacked');
+      }
+      update();
+    }
+    function update() {
+      ticking = false;
+      items.forEach(function (item, i) {
+        var next = items[i + 1], p = 0, nextIn = false;
+        if (stacked && next && !reduce) {
+          var nextTop = next.getBoundingClientRect().top;
+          // 0 when this card has just stuck and the next one starts to slide over it, 1 once the next has stuck too.
+          p = 1 - (nextTop - stick) / (slot + gap);
+          p = Math.min(1, Math.max(0, p));
+          nextIn = nextTop + slot <= window.innerHeight;       // the next card's bottom edge has come into view
+        }
+        item.style.setProperty('--s', (1 - 0.1 * p).toFixed(4));
+        // A card can glitch from the moment the bottom of the next card reaches the bottom of the
+        // viewport until that card has fully covered it, and only while there is scroll energy.
+        item.classList.toggle('is-glitching', nextIn && p < 1 && energy > 0.01);
+      });
+      // The heading goes once the first card is stuck in front of it, and comes back on the way up.
+      if (head) head.classList.toggle('is-covered', stacked && items[0].getBoundingClientRect().top <= stick + 1);
+    }
+    function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+
+    measure();
+    window.addEventListener('scroll', request, { passive: true });
+    document.addEventListener('stack-settle', update);      // drop the filter once the glitch has died away
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  });
+})();

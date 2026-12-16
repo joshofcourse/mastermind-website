@@ -572,6 +572,20 @@ h1, h2, h3, h4, h5, h6, p, li, label, blockquote, figcaption, dt, dd, summary, .
 .doc { padding: 180px var(--gutter) 100px; display: flex; flex-direction: column; align-items: center; gap: 80px; }
 .doc__col { width: 100%; max-width: 800px; }
 .doc__rule { border-top: 1px solid var(--ink); padding-top: 30px; }
+/* Legal pages (appeals, terms, privacy, responsible AI): title block plus rich text inside the accordion. */
+.doc__head { display: flex; flex-direction: column; gap: 24px; }
+.doc__head h1 { margin-bottom: 8px; }
+.doc__head p { line-height: 1.2; }
+.prose ul { display: flex; flex-direction: column; gap: 12px; padding-left: 1.2em; list-style: disc; }
+.prose ul ul { margin-top: 12px; list-style: circle; }
+.prose li { font-size: var(--fs-body-l); line-height: 1.3; text-box: none; }
+.prose a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.prose a:hover { text-decoration: none; }
+.doc--legal .prose p + p { margin-top: 4px; }
+.accordion__body { margin-top: 40px; }
+.accordion__body :is(p, li) { font-size: var(--fs-body-m); }
+.accordion__body h3 { font-size: var(--fs-body-l); }
+.accordion__body > * + :is(h3, h4) { margin-top: 20px; }
 @media (max-width: 760px) { .doc { padding-top: 140px; gap: 56px; } }
 
 /* ==========================================================================
@@ -785,16 +799,47 @@ a.fw-ext:not([href]) { cursor: default; }
 
 .fd-trifecta { padding: 20px var(--gutter); }
 .fd-trifecta .panel { max-width: var(--page-max); margin-inline: auto; }
-.fd-stories { padding: 80px var(--gutter); display: flex; flex-direction: column; align-items: center; gap: 60px; }
-.story { width: 100%; max-width: var(--page-max); border-radius: 9px; padding: 30px var(--panel-pad); display: grid; grid-template-columns: minmax(0, 554fr) minmax(0, 487fr); gap: clamp(40px, 7.8vw, 112px); align-items: center; }
-.story__case { display: flex; flex-direction: column; align-items: flex-start; gap: 30px; padding-block: 30px; }
-.story__case .placeholder { width: 100%; }
-.story__quote { display: flex; flex-direction: column; gap: 26px; position: relative; }
-.story__quote::before { content: ""; position: absolute; left: calc(clamp(40px, 7.8vw, 112px) / -2); top: 50%; height: 460px; max-height: 230%; translate: 0 -50%; border-left: 1px solid var(--ink); }
+/* Client success stories: cards that stack in the middle of the viewport.
+   The stacking is done by layout, so it moves exactly with the page scroll:
+   - each .story is a plain box in the page flow, as tall as a card plus the gap to the next
+     one less a thin line (--line), and it clips what is inside it;
+   - inside, a taller rail holds the card, which sticks in the middle of the viewport;
+   - so as the page scrolls, the bottom edge of a .story travels up with the next card,
+     always --line above it, cutting the stuck card off and leaving a line of background.
+   js/main.js ([data-stack]) only measures (--slot = tallest card, --stick, --tail) and eases
+   the scale (--s) and drives a glitch on the card's contents. Without .is-stacked (small
+   screens, no JS) it is a plain list. */
+.fd-stories { padding: 0 var(--gutter); display: flex; flex-direction: column; align-items: center; gap: 24px; background: linear-gradient(to bottom, var(--mint) 0%, var(--teal) 19.3%, var(--purple) 74.5%); }
+.fd-stories__head { position: sticky; top: 0; min-height: 100svh; max-width: 900px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 31px; text-align: center; }
+.fd-stories__head.is-covered { opacity: 0; }
+.fd-stories__list { --gap: 144px; --line: 8px; position: relative; z-index: 1; width: 100%; max-width: 1080px; display: flex; flex-direction: column; gap: var(--gap); margin-bottom: var(--tail, 80px); }
+.fd-stories__list.is-stacked { gap: var(--line); }
+.is-stacked .story { height: calc(var(--slot) + var(--gap) - var(--line)); overflow-x: visible; overflow-y: clip; }
+.is-stacked .story:last-child { height: auto; }
+.is-stacked .story__rail { height: calc(var(--slot) * 2 + var(--gap)); }
+.is-stacked .story:last-child .story__rail { height: auto; }
+.is-stacked .story__card { position: sticky; top: var(--stick, 120px); min-height: var(--slot); }
+.story__card { display: flex; gap: 44px; padding: 40px 32px; background: var(--ink); color: var(--white); transform: scale(var(--s, 1)); transform-origin: 50% 50%; will-change: transform; }
+/* While a card is being covered the whole card glitches (an SVG filter js/main.js builds): extreme while the page is scrolling, settling to clean when it stops. */
+.story.is-glitching .story__card { filter: url(#stack-glitch); }
+.story__side { flex: none; width: 274px; padding-right: 16px; border-right: 1px solid var(--white); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+.story__client { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.story__client img { height: auto; max-width: 100%; }
+.story__news a { font-weight: 500; color: var(--lilac); text-decoration: underline; text-underline-offset: 2px; }
+.story__news a:hover { text-decoration: none; }
+.story__quote { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 52px; }
+.story__quote blockquote { text-wrap: wrap; }
+.story__person { display: flex; align-items: center; gap: 13px; }
+.story__person img { flex: none; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: #c7c7c7; }
+.story__person > div { display: flex; flex-direction: column; gap: 4px; }
 @media (max-width: 900px) {
-  .story { grid-template-columns: 1fr; }
-  .story__quote::before { display: none; }
-  .story__quote { border-top: 1px solid var(--ink); padding-top: 30px; }
+  .fd-stories__head { position: static; min-height: 0; padding-block: 80px 40px; }
+  .fd-stories__list { --gap: 24px; }
+  .story__card { flex-direction: column; gap: 32px; padding: 32px 24px; }
+  .story__side { width: auto; padding: 0 0 32px; border-right: 0; border-bottom: 1px solid var(--white); gap: 32px; }
+  .story__quote { gap: 32px; }
+  .story__quote blockquote { font-size: var(--fs-display-xs); }
+}
 }
 
 /* ==========================================================================
@@ -935,6 +980,6 @@ a.fw-ext:not([href]) { cursor: default; }
    The Phase 1 wireframes trimmed text boxes to cap height, so the global rule
    trims them. Sections redrawn in Phase 2 use full line boxes in Figma, and their
    gaps are measured between those boxes, so trimming is switched off here. */
-.news :is(h1, h2, h3, h4, p, li, span, a), .co-hero :is(h1, h2, h3, h4, p, li, span, a), .fd-hero :is(h1, h2, h3, h4, p, li, span, a), .fd-lists :is(h1, h2, h3, h4, p, li, span, a), .fd-bespoke :is(h1, h2, h3, h4, p, li, span, a), .tl :is(h1, h2, h3, h4, p, li, span, a), .footer :is(h1, h2, h3, h4, p, li, span, a) { text-box: none; }
+.news :is(h1, h2, h3, h4, p, li, span, a), .co-hero :is(h1, h2, h3, h4, p, li, span, a), .fd-hero :is(h1, h2, h3, h4, p, li, span, a), .fd-lists :is(h1, h2, h3, h4, p, li, span, a), .fd-bespoke :is(h1, h2, h3, h4, p, li, span, a), .tl :is(h1, h2, h3, h4, p, li, span, a), .fd-stories :is(h1, h2, h3, h4, p, li, span, a, blockquote), .footer :is(h1, h2, h3, h4, p, li, span, a) { text-box: none; }
 /* The News title keeps its cap-height box (34px), as in the Figma frame, so the filters sit 40 below the letters. */
 .news h1.display-l { text-box: trim-both cap alphabetic; }

@@ -12,6 +12,10 @@
     ['news-article.html', 'News article'],
     ['contact.html', 'Contact'],
     ['quality.html', 'Quality (terms template)'],
+    ['appeals.html', 'Appeals & complaints'],
+    ['terms.html', 'Terms'],
+    ['privacy.html', 'Privacy'],
+    ['responsible-ai.html', 'Responsible AI'],
     ['styleguide.html', 'Styleguide']
   ];
   var here = location.pathname.split('/').pop() || 'index.html';
