@@ -667,13 +667,18 @@ h1, h2, h3, h4, h5, h6, p, li, label, blockquote, figcaption, dt, dd, summary, .
 /* ==========================================================================
    Page: Frameworks (frameworks.html)
    ========================================================================== */
-.fw-hero { padding-bottom: 80px; gap: clamp(64px, 8.333vw, 120px); }
-.fw-hero .hero__head { gap: 60px; }
+/* Hero: full viewport height (920 in Figma). Teal at the top, purple by 60%, ink at
+   the bottom so it runs straight into the ink Trifecta section below. */
+.fw-hero { min-height: 100svh; padding-bottom: 80px; gap: clamp(64px, 8.333vw, 120px); background: linear-gradient(to bottom, var(--teal), var(--purple) 60%, var(--ink)); }
+.fw-hero .hero__head { gap: 40px; }
 .fw-hero h1 { max-width: 14.125em; }
-.fw-hero__tags { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 50px; font-weight: 600; font-size: var(--fs-body-m); line-height: 1; text-transform: uppercase; }
-.fw-hero__tags li { flex: 0 1 250px; }
+.fw-hero__tags { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 64px; font-weight: 600; font-size: var(--fs-body-m); line-height: 1; text-transform: uppercase; }
 
-.fw-main { padding-block: clamp(100px, 13.889vw, 200px) clamp(90px, 11.111vw, 160px); background: linear-gradient(to bottom, var(--grey-100), var(--grey-400) 11%, var(--grey-400) 89%, var(--grey-100)); }
+/* Trifecta and extensions sit on ink: white headings, dark trifecta cards. The
+   add-on and extension cards keep their light surfaces and ink text. */
+.fw-main { padding-block: 24px clamp(90px, 11.111vw, 160px); background: var(--ink); color: var(--white); }
+.fw-main .card { color: var(--ink); }
+.fw-main .fw-card { background: #272727; color: var(--white); border-radius: 6px; }
 .fw-card { padding: 32px; min-height: 330px; justify-content: space-between; align-items: flex-start; gap: 30px; }
 .fw-agents { min-height: 163px; justify-content: flex-end; gap: 12px; padding-right: 160px; }
 .fw-ext__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
