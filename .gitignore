@@ -1,2 +1,4 @@
 .DS_Store
 feedback.json
+tools/notes-applied.json
+tools/notes-history.jsonl

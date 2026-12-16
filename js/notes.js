@@ -2,8 +2,8 @@
 // Alt + click anywhere to pin a note to that spot. Notes are kept in this
 // browser (localStorage) and, when tools/notes-server.py is running, every
 // change is also written to feedback.json in the project folder so the notes
-// can be read and applied from there. That file is the source of truth: when
-// it is emptied after the notes are applied, they disappear here too.
+// can be read and applied from there. Notes are merged, never overwritten: one
+// only disappears here when you delete it or after it has been applied.
 // "Save file" and "Copy" still export the notes by hand.
 // To remove the tool, delete this file and its <script> tag on each page.
 (function () {
@@ -20,31 +20,35 @@
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
   function store() { try { localStorage.setItem(KEY, JSON.stringify(notes)); } catch (e) {} }
   function save() { store(); render(); push(); }
+  function pageNotes() { return notes.filter(function (n) { return n.page === PAGE; }); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
   // ---- Sync with feedback.json through the local notes saver -----------------
+  // The browser copy is never thrown away on load. Notes are merged by id with
+  // the file; a note only leaves this browser when you delete it here, or when
+  // it has been applied and the saver lists its id as applied.
   var SERVER = 'http://127.0.0.1:4333/notes';
-  var SYNCED = KEY + '-synced', DIRTY = KEY + '-dirty';
-  var online = null;
-  function flag(k, v) { try { if (v == null) return localStorage.getItem(k); if (v) localStorage.setItem(k, '1'); else localStorage.removeItem(k); } catch (e) {} return null; }
-  function setOnline(v) { online = v; if (typeof status !== 'undefined' && status) status.textContent = v ? 'Saving to feedback.json in the project.' : 'Notes saver is not running: notes are only in this browser.'; }
+  var GONE = KEY + '-deleted';
+  function gone() { try { return JSON.parse(localStorage.getItem(GONE)) || []; } catch (e) { return []; } }
+  function markGone(ids) { try { localStorage.setItem(GONE, JSON.stringify(gone().concat(ids).slice(-500))); } catch (e) {} }
+  function setOnline(v) { if (typeof status !== 'undefined' && status) status.textContent = v ? 'Saved to feedback.json in the project (' + notes.length + ').' : 'Notes saver is not running. Your notes are safe in this browser and will sync when it is back.'; }
+  function merge(data) {
+    var applied = (data && data.applied) || [], remote = (data && data.notes) || [], deleted = gone();
+    var have = {}, changed = false;
+    notes = notes.filter(function (n) { var keep = applied.indexOf(n.id) < 0; if (!keep) changed = true; return keep; });
+    notes.forEach(function (n) { have[n.id] = 1; });
+    remote.forEach(function (n) { if (!have[n.id] && deleted.indexOf(n.id) < 0 && applied.indexOf(n.id) < 0) { notes.push(n); changed = true; } });
+    if (changed) { store(); render(); }
+  }
   function push() {
     if (!window.fetch) return;
     // text/plain keeps this a simple request, so no preflight is needed from a local file.
-    fetch(SERVER, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(notes) })
-      .then(function (r) { if (!r.ok) throw 0; flag(DIRTY, false); flag(SYNCED, true); setOnline(true); })
-      .catch(function () { flag(DIRTY, true); setOnline(false); });
+    fetch(SERVER, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ notes: notes, deleted: gone() }) })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (data) { merge(data); setOnline(true); })
+      .catch(function () { setOnline(false); });
   }
-  function pull() {
-    if (!window.fetch) return;
-    fetch(SERVER, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (remote) {
-      setOnline(true);
-      // Notes made before the saver existed, or while it was off, go up first.
-      if (!flag(SYNCED) || flag(DIRTY)) { push(); return; }
-      if (Array.isArray(remote)) { notes = remote; store(); render(); }
-    }).catch(function () { setOnline(false); });
-  }
-  function pageNotes() { return notes.filter(function (n) { return n.page === PAGE; }); }
-  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function pull() { push(); }   // every load sends what this browser has, then merges the reply
 
   // ---- A stable-enough CSS path to the clicked element ---------------------
   function selectorFor(node) {
@@ -132,7 +136,7 @@
   });
   bClear.addEventListener('click', function () {
     if (!notes.length || !window.confirm('Delete all ' + notes.length + ' notes on every page?')) return;
-    notes = []; save(); status.textContent = 'All notes cleared.';
+    markGone(notes.map(function (n) { return n.id; })); notes = []; save(); status.textContent = 'All notes cleared.';
   });
 
   function closeComposer() { if (composer) { composer.remove(); composer = null; } }
@@ -219,7 +223,7 @@
       var body = el('p', null, n.note); body.appendChild(el('em', null, n.page + (n.text ? ' · “' + n.text.slice(0, 40) + '”' : '')));
       var del = el('button', null, '×'); del.type = 'button'; del.title = 'Delete note';
       item.appendChild(el('b', null, String(num))); item.appendChild(body); item.appendChild(del);
-      del.addEventListener('click', function (e) { e.stopPropagation(); notes = notes.filter(function (x) { return x !== n; }); save(); });
+      del.addEventListener('click', function (e) { e.stopPropagation(); markGone([n.id]); notes = notes.filter(function (x) { return x !== n; }); save(); });
       item.addEventListener('click', function () {
         if (!onPage) { location.href = n.page; return; }
         var y = parseFloat(pin.style.top) || n.docY;

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Styleguide · Mastermind</title>
+    <meta name="description" content="Mastermind — ISO certification and lead auditor training.">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <header class="nav" data-nav>
+      <div class="nav__bar">
+        <nav class="nav__main" aria-label="Primary">
+          <a class="nav__logo" href="index.html" aria-label="Mastermind — home">
+            <img src="img/wordmark.svg" alt="Mastermind" width="452" height="30">
+          </a>
+          <div class="nav__links">
+            <a class="nav__link" href="company.html">Company</a>
+            <a class="nav__link" href="frameworks.html">Frameworks</a>
+            <a class="btn btn--outline btn--sm" href="contact.html"><span>Reach out</span></a>
+          </div>
+        </nav>
+        <a class="nav__aside" href="training.html">
+          <span class="nav__aside-text">
+            <small>Here for our training?</small>
+            <strong>Explore courses</strong>
+          </span>
+          <img src="img/globe-gradient.svg" alt="" width="55" height="28">
+        </a>
+        <div class="nav__drop">
+          <div class="nav__drop-inner">
+            <div class="nav__drop-links">
+              <a class="nav__link" href="company.html">Company</a>
+              <a class="nav__link" href="frameworks.html">Frameworks</a>
+            </div>
+            <a class="nav__drop-courses" href="training.html">
+              <span class="nav__aside-text">
+                <small>Here for our training?</small>
+                <strong>Explore courses</strong>
+              </span>
+              <img src="img/globe-gradient.svg" alt="" width="55" height="28">
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="sg">
+  <section class="sg-section sg-cover">
+    <p class="body-s bold upper">Mastermind · Website Phase 1</p>
+    <h1 class="display-special upper">Styleguide</h1>
+    <p class="body-l" style="max-width:34em">The colours, type, spacing and components the site is built from. Everything here is drawn with the site’s own stylesheet, so it always shows what is live.</p>
+  </section>
+
+  <section class="sg-section">
+    <h2 class="display-l upper">Colour</h2>
+    <ul class="sg-swatches"><li class="sg-swatch"><span class="sg-chip" style="background:var(--ink)"></span><p class="body-l medium">Ink</p><p class="body-xxs bold upper">#15161A · --ink</p><p class="body-xs muted">The only black: text, fills, rules</p></li><li class="sg-swatch"><span class="sg-chip" style="background:var(--white)"></span><p class="body-l medium">White</p><p class="body-xxs bold upper">#FFFFFF · --white</p><p class="body-xs muted">Cards, nav, inverse buttons</p></li><li class="sg-swatch"><span class="sg-chip" style="background:var(--grey-100)"></span><p class="body-l medium">Grey 100</p><p class="body-xxs bold upper">#F2F2F2 · --grey-100</p><p class="body-xs muted">Page background</p></li><li class="sg-swatch"><span class="sg-chip" style="background:var(--grey-200)"></span><p class="body-l medium">Grey 200</p><p class="body-xxs bold upper">#E0E0E0 · --grey-200</p><p class="body-xs muted">Disabled card</p></li><li class="sg-swatch"><span class="sg-chip" style="background:var(--grey-300)"></span><p class="body-l medium">Grey 300</p><p class="body-xxs bold upper">#D9D9D9 · --grey-300</p><p class="body-xs muted">Soft panels</p></li><li class="sg-swatch"><span class="sg-chip" style="background:var(--grey-400)"></span><p class="body-l medium">Grey 400</p><p class="body-xxs bold upper">#C7C7C7 · --grey-400</p><p class="body-xs muted">Panels, placeholders</p></li><li class="sg-swatch"><span class="sg-chip" style="background:var(--grey-500)"></span><p class="body-l medium">Grey 500</p><p class="body-xxs bold upper">#BFBFBF · --grey-500</p><p class="body-xs muted">Result tag</p></li><li class="sg-swatch"><span class="sg-chip" style="background:var(--grey-600)"></span><p class="body-l medium">Grey 600</p><p class="body-xxs bold upper">#626262 · --grey-600</p><p class="body-xs muted">Rating stars</p></li><li class="sg-swatch"><span class="sg-chip" style="background:var(--grey-700)"></span><p class="body-l medium">Grey 700</p><p class="body-xxs bold upper">#5E5E5E · --grey-700</p><p class="body-xs muted">Dark CTA panel</p></li><li class="sg-swatch"><span class="sg-chip" style="background:var(--grey-800)"></span><p class="body-l medium">Grey 800</p><p class="body-xxs bold upper">#434343 · --grey-800</p><p class="body-xs muted">Coming soon chip</p></li><li class="sg-swatch"><span class="sg-chip" style="background:var(--grey-850)"></span><p class="body-l medium">Grey 850</p><p class="body-xxs bold upper">#2D2D2D · --grey-850</p><p class="body-xs muted">Course card on ink</p></li><li class="sg-swatch"><span class="sg-chip" style="background:var(--grey-900)"></span><p class="body-l medium">Grey 900</p><p class="body-xxs bold upper">#242424 · --grey-900</p><p class="body-xs muted">Belief card on ink</p></li><li class="sg-swatch"><span class="sg-chip" style="background:var(--mint)"></span><p class="body-l medium">Mint</p><p class="body-xxs bold upper">#EEFFF0 · --mint</p><p class="body-xs muted">Section background</p></li><li class="sg-swatch"><span class="sg-chip" style="background:var(--teal)"></span><p class="body-l medium">Teal</p><p class="body-xxs bold upper">#43FFD6 · --teal</p><p class="body-xs muted">Gradient end, footer logo</p></li><li class="sg-swatch"><span class="sg-chip" style="background:var(--purple)"></span><p class="body-l medium">Purple</p><p class="body-xxs bold upper">#9542FF · --purple</p><p class="body-xs muted">Gradient start</p></li><li class="sg-swatch"><span class="sg-chip" style="background:var(--lilac)"></span><p class="body-l medium">Lilac</p><p class="body-xxs bold upper">#D699FF · --lilac</p><p class="body-xs muted">ISO 27001 seal</p></li><li class="sg-swatch"><span class="sg-chip" style="background:var(--cyan)"></span><p class="body-l medium">Cyan</p><p class="body-xxs bold upper">#3CE8FC · --cyan</p><p class="body-xs muted">ISO 42001 seal</p></li><li class="sg-swatch"><span class="sg-chip" style="background:var(--red)"></span><p class="body-l medium">Red</p><p class="body-xxs bold upper">#FF393C · --red</p><p class="body-xs muted">ISO 27701 seal</p></li><li class="sg-swatch"><span class="sg-chip" style="background:var(--yellow)"></span><p class="body-l medium">Yellow</p><p class="body-xxs bold upper">#F8B830 · --yellow</p><p class="body-xs muted">Fellow badge</p></li><li class="sg-swatch"><span class="sg-chip" style="background:var(--gradient-hero)"></span><p class="body-l medium">Hero gradient</p><p class="body-xxs bold upper">Purple → Teal · --gradient-hero</p><p class="body-xs muted">Company hero</p></li><li class="sg-swatch"><span class="sg-chip" style="background:var(--gradient-mastermind)"></span><p class="body-l medium">Mastermind gradient</p><p class="body-xxs bold upper">Black → Purple → Teal · --gradient-mastermind</p><p class="body-xs muted">Comparison card</p></li></ul>
+  </section>
+
+  <section class="sg-section">
+    <h2 class="display-l upper">Typography</h2>
+    <p class="body-l" style="max-width:38em">Fifteen sizes. Display is Staff Wide Black only, XXL to XXS, plus Special at 80px; the smallest six are h1 to h6. Line height is 120% as typed and 100% with <code>.upper</code>. Body is Staff, regular by default, with <code>.medium</code> and <code>.bold</code>; with <code>.upper</code> its line height is 100%.</p>
+    <div class="sg-types"><div class="sg-type"><div class="sg-type__meta"><p class="body-s bold upper">Display Special</p><p class="body-xs">Staff Wide Black · 80px · <code>.display-special</code></p><p class="body-xs muted">Special moments only</p></div><div class="sg-type__samples"><p class="display-special upper">Cras imperdiet tellus</p></div></div><div class="sg-type"><div class="sg-type__meta"><p class="body-s bold upper">Display XXL</p><p class="body-xs">Staff Wide Black · 68px · <code>.display-xxl</code></p><p class="body-xs muted">Largest standard size</p></div><div class="sg-type__samples"><p class="display-xxl upper">Cras imperdiet tellus</p></div></div><div class="sg-type"><div class="sg-type__meta"><p class="body-s bold upper">Display XL</p><p class="body-xs">Staff Wide Black · 56px · <code>.display-xl</code></p><p class="body-xs muted">h1</p></div><div class="sg-type__samples"><p class="display-xl upper">What it’s like to work</p></div></div><div class="sg-type"><div class="sg-type__meta"><p class="body-s bold upper">Display L</p><p class="body-xs">Staff Wide Black · 48px · <code>.display-l</code></p><p class="body-xs muted">h2</p></div><div class="sg-type__samples"><p class="display-l upper">One Mastermind. Start to finish.</p></div></div><div class="sg-type"><div class="sg-type__meta"><p class="body-s bold upper">Display M</p><p class="body-xs">Staff Wide Black · 40px · <code>.display-m</code></p><p class="body-xs muted">h3</p></div><div class="sg-type__samples"><p class="display-m upper">Remember these faces</p><p class="display-m">Remember these faces</p></div></div><div class="sg-type"><div class="sg-type__meta"><p class="body-s bold upper">Display S</p><p class="body-xs">Staff Wide Black · 32px · <code>.display-s</code></p><p class="body-xs muted">h4</p></div><div class="sg-type__samples"><p class="display-s upper">Specialist over generalist</p><p class="display-s">Specialist over generalist</p></div></div><div class="sg-type"><div class="sg-type__meta"><p class="body-s bold upper">Display XS</p><p class="body-xs">Staff Wide Black · 24px · <code>.display-xs</code></p><p class="body-xs muted">h5</p></div><div class="sg-type__samples"><p class="display-xs upper">The Trifecta+</p><p class="display-xs">The Trifecta+</p></div></div><div class="sg-type"><div class="sg-type__meta"><p class="body-s bold upper">Display XXS</p><p class="body-xs">Staff Wide Black · 21px · <code>.display-xxs</code></p><p class="body-xs muted">h6</p></div><div class="sg-type__samples"><p class="display-xxs upper">No handoffs</p><p class="display-xxs">No handoffs</p></div></div><div class="sg-type"><div class="sg-type__meta"><p class="body-s bold upper">Body XXL</p><p class="body-xs">Staff · 23px · <code>.body-xxl</code></p><p class="body-xs muted">Card names, gradient list rows</p></div><div class="sg-type__samples"><p class="body-xxl">Regular: one partner, start to finish</p><p class="body-xxl medium">Medium: one partner, start to finish</p><p class="body-xxl bold">Bold: one partner, start to finish</p></div></div><div class="sg-type"><div class="sg-type__meta"><p class="body-s bold upper">Body XL</p><p class="body-xs">Staff · 21px · <code>.body-xl</code></p><p class="body-xs muted">Stat labels, comparison list</p></div><div class="sg-type__samples"><p class="body-xl">Regular: one partner, start to finish</p><p class="body-xl medium">Medium: one partner, start to finish</p><p class="body-xl bold">Bold: one partner, start to finish</p></div></div><div class="sg-type"><div class="sg-type__meta"><p class="body-s bold upper">Body L</p><p class="body-xs">Staff · 19px · <code>.body-l</code></p><p class="body-xs muted">Intro paragraphs, point text</p></div><div class="sg-type__samples"><p class="body-l">Regular: one partner, start to finish</p><p class="body-l medium">Medium: one partner, start to finish</p><p class="body-l bold">Bold: one partner, start to finish</p></div></div><div class="sg-type"><div class="sg-type__meta"><p class="body-s bold upper">Body M</p><p class="body-xs">Staff · 17px · <code>.body-m</code></p><p class="body-xs muted">Default body copy, large button label</p></div><div class="sg-type__samples"><p class="body-m">Regular: one partner, start to finish</p><p class="body-m medium">Medium: one partner, start to finish</p><p class="body-m bold">Bold: one partner, start to finish</p></div></div><div class="sg-type"><div class="sg-type__meta"><p class="body-s bold upper">Body S</p><p class="body-xs">Staff · 15px · <code>.body-s</code></p><p class="body-xs muted">Nav, small button, eyebrows (bold, upper)</p></div><div class="sg-type__samples"><p class="body-s">Regular: one partner, start to finish</p><p class="body-s medium">Medium: one partner, start to finish</p><p class="body-s bold">Bold: one partner, start to finish</p></div></div><div class="sg-type"><div class="sg-type__meta"><p class="body-s bold upper">Body XS</p><p class="body-xs">Staff · 13px · <code>.body-xs</code></p><p class="body-xs muted">Tags, chips, text links</p></div><div class="sg-type__samples"><p class="body-xs">Regular: one partner, start to finish</p><p class="body-xs medium">Medium: one partner, start to finish</p><p class="body-xs bold">Bold: one partner, start to finish</p></div></div><div class="sg-type"><div class="sg-type__meta"><p class="body-s bold upper">Body XXS</p><p class="body-xs">Staff · 11px · <code>.body-xxs</code></p><p class="body-xs muted">Captions and fine print</p></div><div class="sg-type__samples"><p class="body-xxs">Regular: one partner, start to finish</p><p class="body-xxs medium">Medium: one partner, start to finish</p><p class="body-xxs bold">Bold: one partner, start to finish</p></div></div></div>
+  </section>
+
+  <section class="sg-section">
+    <h2 class="display-l upper">Layout</h2>
+    <ul class="sg-facts">
+      <li><p class="display-s">24px</p><p class="body-s muted">Page side padding on desktop (16px on small screens)</p></li>
+      <li><p class="display-s">1400px</p><p class="body-s muted">Maximum container width</p></li>
+      <li><p class="display-s">120px</p><p class="body-s muted">Section spacing, top and bottom, on desktop</p></li>
+      <li><p class="display-s">8px</p><p class="body-s muted">Gap between photo cards</p></li>
+    </ul>
+    <h3 class="display-xs upper">Radius</h3>
+    <ul class="sg-row"><li><span class="sg-radius" style="border-radius:var(--r-sm)"></span><p class="body-xs bold upper">Small</p><p class="body-xs muted">4px · buttons</p></li><li><span class="sg-radius" style="border-radius:var(--r-md)"></span><p class="body-xs bold upper">Medium</p><p class="body-xs muted">6px · cards, panels</p></li><li><span class="sg-radius" style="border-radius:var(--r-lg)"></span><p class="body-xs bold upper">Large</p><p class="body-xs muted">8px</p></li><li><span class="sg-radius" style="border-radius:var(--r-pill)"></span><p class="body-xs bold upper">Pill</p><p class="body-xs muted">100px · chips</p></li></ul>
+  </section>
+
+  <section class="sg-section">
+    <h2 class="display-l upper">Buttons</h2>
+    <p class="body-l" style="max-width:38em">Solid and outline are separate options, in black or white, at two sizes. On hover, outline buttons thicken into a pill and fill: red for black, ink for white. Solid buttons do not change.</p>
+    <div class="bt-grid">
+      <div class="bt-panel light">
+          <div class="bt-row">
+              <p class="body-xxs bold upper">Black · Solid</p>
+              <button class="btn" type="button">
+  <span>Button</span>
+  </button>
+              <button class="btn btn--sm" type="button">
+  <span>Button</span>
+  </button>
+              <button class="btn" type="button">
+  <span>Button</span>
+  <svg viewBox="0 0 12 11" aria-hidden="true"><path d="M9.422 2.468V8.614H8.162V4.694L2.492 10.35L1.54 9.412L7.196 3.728H3.276V2.468H9.422Z"></path></svg></button>
+            </div><div class="bt-row">
+              <p class="body-xxs bold upper">Black · Outline</p>
+              <button class="btn btn--outline" type="button">
+  <span>Button</span>
+  </button>
+              <button class="btn btn--outline btn--sm" type="button">
+  <span>Button</span>
+  </button>
+              <button class="btn btn--outline" type="button">
+  <span>Button</span>
+  <svg viewBox="0 0 12 11" aria-hidden="true"><path d="M9.422 2.468V8.614H8.162V4.694L2.492 10.35L1.54 9.412L7.196 3.728H3.276V2.468H9.422Z"></path></svg></button>
+            </div><div class="bt-row">
+              <p class="body-xxs bold upper">White · Solid</p>
+              <button class="btn btn--inverse" type="button">
+  <span>Button</span>
+  </button>
+              <button class="btn btn--inverse btn--sm" type="button">
+  <span>Button</span>
+  </button>
+              <button class="btn btn--inverse" type="button">
+  <span>Button</span>
+  <svg viewBox="0 0 12 11" aria-hidden="true"><path d="M9.422 2.468V8.614H8.162V4.694L2.492 10.35L1.54 9.412L7.196 3.728H3.276V2.468H9.422Z"></path></svg></button>
+            </div><div class="bt-row">
+              <p class="body-xxs bold upper">White · Outline</p>
+              <button class="btn btn--outline-inverse" type="button">
+  <span>Button</span>
+  </button>
+              <button class="btn btn--outline-inverse btn--sm" type="button">
+  <span>Button</span>
+  </button>
+              <button class="btn btn--outline-inverse" type="button">
+  <span>Button</span>
+  <svg viewBox="0 0 12 11" aria-hidden="true"><path d="M9.422 2.468V8.614H8.162V4.694L2.492 10.35L1.54 9.412L7.196 3.728H3.276V2.468H9.422Z"></path></svg></button>
+            </div>
+        </div><div class="bt-panel dark">
+          <div class="bt-row">
+              <p class="body-xxs bold upper">Black · Solid</p>
+              <button class="btn" type="button">
+  <span>Button</span>
+  </button>
+              <button class="btn btn--sm" type="button">
+  <span>Button</span>
+  </button>
+              <button class="btn" type="button">
+  <span>Button</span>
+  <svg viewBox="0 0 12 11" aria-hidden="true"><path d="M9.422 2.468V8.614H8.162V4.694L2.492 10.35L1.54 9.412L7.196 3.728H3.276V2.468H9.422Z"></path></svg></button>
+            </div><div class="bt-row">
+              <p class="body-xxs bold upper">Black · Outline</p>
+              <button class="btn btn--outline" type="button">
+  <span>Button</span>
+  </button>
+              <button class="btn btn--outline btn--sm" type="button">
+  <span>Button</span>
+  </button>
+              <button class="btn btn--outline" type="button">
+  <span>Button</span>
+  <svg viewBox="0 0 12 11" aria-hidden="true"><path d="M9.422 2.468V8.614H8.162V4.694L2.492 10.35L1.54 9.412L7.196 3.728H3.276V2.468H9.422Z"></path></svg></button>
+            </div><div class="bt-row">
+              <p class="body-xxs bold upper">White · Solid</p>
+              <button class="btn btn--inverse" type="button">
+  <span>Button</span>
+  </button>
+              <button class="btn btn--inverse btn--sm" type="button">
+  <span>Button</span>
+  </button>
+              <button class="btn btn--inverse" type="button">
+  <span>Button</span>
+  <svg viewBox="0 0 12 11" aria-hidden="true"><path d="M9.422 2.468V8.614H8.162V4.694L2.492 10.35L1.54 9.412L7.196 3.728H3.276V2.468H9.422Z"></path></svg></button>
+            </div><div class="bt-row">
+              <p class="body-xxs bold upper">White · Outline</p>
+              <button class="btn btn--outline-inverse" type="button">
+  <span>Button</span>
+  </button>
+              <button class="btn btn--outline-inverse btn--sm" type="button">
+  <span>Button</span>
+  </button>
+              <button class="btn btn--outline-inverse" type="button">
+  <span>Button</span>
+  <svg viewBox="0 0 12 11" aria-hidden="true"><path d="M9.422 2.468V8.614H8.162V4.694L2.492 10.35L1.54 9.412L7.196 3.728H3.276V2.468H9.422Z"></path></svg></button>
+            </div>
+        </div>
+    </div>
+    <a class="btn btn--outline btn--block" href="contact.html"><span>Block CTA</span></a>
+  </section>
+
+  <section class="sg-section">
+    <h2 class="display-l upper">Icons</h2>
+    <ul class="sg-row sg-row--icons"><li><img src="img/icon-handoffs.svg" alt="" height="48"><p class="body-xs muted">icon-handoffs</p></li><li><img src="img/icon-jargon.svg" alt="" height="48"><p class="body-xs muted">icon-jargon</p></li><li><img src="img/icon-waiting.svg" alt="" height="48"><p class="body-xs muted">icon-waiting</p></li><li><img src="img/icon-belief.svg" alt="" height="48"><p class="body-xs muted">icon-belief</p></li><li><img src="img/icon-rings.svg" alt="" height="48"><p class="body-xs muted">icon-rings</p></li></ul>
+  </section>
+
+  <section class="sg-section">
+    <h2 class="display-l upper">Tags and seals</h2>
+    <div class="sg-row" style="align-items:center">
+      <span class="chip"><span>Lead Auditor</span></span>
+      <span class="seal seal--lilac">ISO 27001</span>
+      <span class="seal seal--cyan">ISO 42001</span>
+      <span class="seal seal--red">ISO 27701</span>
+      <a class="text-link" href="#">Text link <span class="arrow">↗</span></a>
+    </div>
+  </section>
+
+  <section class="sg-section">
+    <h2 class="display-l upper">Cards</h2>
+    <div class="sg-cards">
+      <div>
+        <p class="body-xs bold upper sg-label">Bio card</p>
+        <div class="bio-card" style="cursor:default">
+          <img class="bio-card__photo" src="img/team/david-forman.jpg" alt="" width="459" height="612" loading="lazy">
+          <span class="bio-card__info"><span class="bio-card__name">David Forman</span><span class="bio-card__role">Founder &amp; CEO</span></span>
+          <span class="bio-card__plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M6.72 13.44V0M13.44 6.72H0" stroke="#15161A" stroke-width="3"/></svg></span>
+        </div>
+      </div>
+      <div>
+        <p class="body-xs bold upper sg-label">Belief card</p>
+        <div class="belief" style="width:100%; color:var(--white)">
+          <p class="belief__num" aria-hidden="true">01</p>
+          <img class="belief__icon" src="img/icon-belief.svg" alt="" width="70" height="37">
+          <div class="belief__body"><h3 class="display-s">Specialist over generalist</h3><p>We are the best of the best. Unlike others, we would rather dig a mile-deep single hole than a thousand shallow ones.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+    <div class="footer-wrap" data-footer>
+    <footer class="footer">
+      <div class="footer__inner">
+        <h2 class="visually-hidden">Mastermind</h2>
+        <div class="footer__top">
+          <div class="wm-stack" style="--spread:4.740" aria-hidden="true">
+          <svg width="0" height="0" style="position:absolute"><defs><path id="wm-path" d="M14.79 7.65332L20.3525 0.271484H29.5791V18.7256H21.9814V9.49805L18.0459 14.6553H11.5332L7.59863 9.49805V18.7256H0V0.271484H9.22656L14.79 7.65332ZM47.541 0C54.5963 0.000147868 57.7979 3.22964 57.7979 8.1416V18.7256H50.2002V15.1973H38.2598V18.7256H30.6611V8.1416C30.6611 3.22956 33.8634 4.4187e-05 40.9189 0H47.541ZM85.208 6.24219H67.7861C66.9179 6.24219 65.9408 6.43177 65.9404 7.2998C65.9404 8.19538 66.9177 8.41309 67.7861 8.41309H76.6055C78.8305 8.41309 80.5402 8.60297 81.8428 9.03711C84.3935 9.87836 85.4794 11.6151 85.4795 13.6504C85.4795 16.3914 83.5527 17.7211 81.4902 18.291C80.2148 18.6438 78.8305 18.7256 77.6094 18.7256H58.8848V12.7549H76.3076C77.1759 12.7548 78.1523 12.5646 78.1523 11.6963C78.152 10.8012 77.1758 10.5841 76.3076 10.584H67.4873C65.3436 10.584 63.6611 10.4207 62.3857 10.0137C59.5096 9.11813 58.6144 7.19194 58.6143 5.34668C58.6143 2.6059 60.5403 1.27604 62.6025 0.706055C63.8779 0.353267 65.2623 0.271491 66.4834 0.271484H85.208V6.24219ZM113.695 6.24219H103.654V18.7256H96.0566V6.24219H86.0156V0.271484H113.695V6.24219ZM140.562 6.24219H122.108V8.41309H139.477V10.584H122.108V12.7549H140.562V18.7256H114.511V0.271484H140.562V6.24219ZM161.078 0.271484C165.42 0.271551 169.192 2.4967 169.192 7.05566C169.192 9.76952 167.862 11.642 165.881 12.7275L169.327 18.7256H160.372L157.55 13.8408H149.246V18.7256H141.647V0.271484H161.078ZM184.794 7.65332L190.356 0.271484H199.583V18.7256H191.985V9.49805L188.05 14.6553H181.537L177.603 9.49805V18.7256H170.004V0.271484H179.23L184.794 7.65332ZM225.632 6.24219H216.948V12.7549H225.632V18.7256H200.666V12.7549H209.35V6.24219H200.666V0.271484H225.632V6.24219ZM246.255 10.0957V0.271484H253.854V18.7256H244.274L234.314 9.0918V18.7256H226.716V0.271484H236.485L246.255 10.0957ZM270.706 0.271484C278.711 0.271484 282.348 3.93489 282.349 9.49805C282.349 14.6001 278.711 18.7256 270.706 18.7256H254.939V0.271484H270.706ZM262.538 12.7549H270.408C273.502 12.7548 274.479 11.1535 274.479 9.49805C274.478 7.86991 273.501 6.24224 270.408 6.24219H262.538V12.7549ZM40.9463 5.9707C38.911 5.9707 38.2598 7.05606 38.2598 8.1416V9.76953H50.2002V8.1416C50.2002 7.05611 49.5487 5.9708 47.5137 5.9707H40.9463ZM149.246 8.41309H159.694C160.291 8.41299 161.051 8.1954 161.051 7.32715C161.051 6.45912 160.291 6.24228 159.694 6.24219H149.246V8.41309Z"/><linearGradient id="wm-g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9542ff"/><stop offset="1" stop-color="#8b5afa"/></linearGradient><linearGradient id="wm-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5afa"/><stop offset="1" stop-color="#8071f5"/></linearGradient><linearGradient id="wm-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8071f5"/><stop offset="1" stop-color="#7689f0"/></linearGradient><linearGradient id="wm-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7689f0"/><stop offset="1" stop-color="#6ca0ea"/></linearGradient><linearGradient id="wm-g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ca0ea"/><stop offset="1" stop-color="#62b8e5"/></linearGradient><linearGradient id="wm-g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62b8e5"/><stop offset="1" stop-color="#58d0e0"/></linearGradient><linearGradient id="wm-g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58d0e0"/><stop offset="1" stop-color="#4de7db"/></linearGradient><linearGradient id="wm-g7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4de7db"/><stop offset="1" stop-color="#43ffd6"/></linearGradient></defs></svg>
+          <div class="wm-stack__layer" style="--t:0.000; --f:0.16; --d:4.740"><svg viewBox="0 0 282.349 18.7256"><use href="#wm-path" fill="url(#wm-g0)"/></svg></div>
+          <div class="wm-stack__layer" style="--t:0.260; --f:0.42; --d:4.480"><svg viewBox="0 0 282.349 18.7256"><use href="#wm-path" fill="url(#wm-g1)"/></svg></div>
+          <div class="wm-stack__layer" style="--t:0.780; --f:0.5; --d:3.960"><svg viewBox="0 0 282.349 18.7256"><use href="#wm-path" fill="url(#wm-g2)"/></svg></div>
+          <div class="wm-stack__layer" style="--t:1.380; --f:0.58; --d:3.360"><svg viewBox="0 0 282.349 18.7256"><use href="#wm-path" fill="url(#wm-g3)"/></svg></div>
+          <div class="wm-stack__layer" style="--t:2.060; --f:0.68; --d:2.680"><svg viewBox="0 0 282.349 18.7256"><use href="#wm-path" fill="url(#wm-g4)"/></svg></div>
+          <div class="wm-stack__layer" style="--t:2.840; --f:0.8; --d:1.900"><svg viewBox="0 0 282.349 18.7256"><use href="#wm-path" fill="url(#wm-g5)"/></svg></div>
+          <div class="wm-stack__layer" style="--t:3.740; --f:0.9; --d:1.000"><svg viewBox="0 0 282.349 18.7256"><use href="#wm-path" fill="url(#wm-g6)"/></svg></div>
+          <div class="wm-stack__layer" style="--t:4.740; --f:1.0; --d:0.000"><svg viewBox="0 0 282.349 18.7256"><use href="#wm-path" fill="url(#wm-g7)"/></svg></div>
+        </div>
+          <div class="footer__cta">
+            <h2 class="display-l upper">One mastermind. Start to finish.</h2>
+            <a class="btn btn--outline-inverse" href="contact.html"><span>Reach out</span></a>
+          </div>
+        </div>
+        <div class="footer__cols">
+          <div class="footer__info">
+            <div class="footer__meta">
+              <div class="footer__clock">
+                <img src="img/globe.svg" alt="" width="48" height="25">
+                <p class="body-xxs upper"><span data-clock>--:--:--</span><br>ATL, USA</p>
+              </div>
+              <nav class="footer__nav body-s medium upper" aria-label="Footer">
+                <ul>
+                  <li><a href="quality.html">Quality</a></li>
+                  <li><a href="#">Appeals &amp; complaints</a></li>
+                  <li><a href="#">Terms</a></li>
+                  <li><a href="#">Privacy</a></li>
+                </ul>
+                <ul>
+                  <li><a href="training.html">Training</a></li>
+                  <li><a href="news.html">News</a></li>
+                  <li><a href="#" rel="noopener">Shop <span class="arrow">↗︎</span></a></li>
+                  <li><a href="#" rel="noopener">Linkedin <span class="arrow">↗︎</span></a></li>
+                </ul>
+              </nav>
+            </div>
+            <div class="footer__accred">
+              <img src="img/ias.png" alt="IAS Accredited — Management Systems Certification Body" width="136" height="66">
+              <p class="body-xxs upper">IAS accredited · MSCB-356</p>
+              <p class="body-xxs bold upper"><a href="#">Scope of accreditation <span class="arrow">↗</span></a></p>
+            </div>
+          </div>
+          <div class="footer__figure" aria-hidden="true"><img src="img/mastermind-head-gradient.svg" alt="" width="369" height="577"></div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  
+    <script src="js/main.js" defer></script>
+    <script src="js/noise.js" defer></script>
+    <script src="js/pages.js" defer></script>
+    <script src="js/notes.js" defer></script>
+  </body>
+</html>

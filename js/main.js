@@ -5,8 +5,21 @@
 (function () {
   var nav = document.querySelector('[data-nav]');
   if (!nav) return;
-  // Collapse once half a viewport height has been scrolled.
-  function update() { nav.classList.toggle('is-collapsed', window.scrollY > window.innerHeight * 0.5); }
+  var footer = document.querySelector('[data-footer]');
+  var bar = nav.querySelector('.nav__bar');
+  var GAP = 24;   // space kept between the nav and the footer
+  function update() {
+    // Collapse once half a viewport height has been scrolled.
+    nav.classList.toggle('is-collapsed', window.scrollY > window.innerHeight * 0.5);
+    // The nav belongs to the page content: when the footer arrives it is pushed
+    // up and scrolls away with the content, staying GAP px above the footer.
+    var shift = 0;
+    if (footer && bar) {
+      var navBottom = bar.offsetTop + bar.offsetHeight;
+      shift = Math.min(0, footer.getBoundingClientRect().top - GAP - navBottom);
+    }
+    nav.style.transform = shift ? 'translateY(' + shift.toFixed(1) + 'px)' : '';
+  }
   update();
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
@@ -73,7 +86,8 @@
 
 // Footer wordmark: a stack of logo bands that close one after another as you
 // scroll to the bottom of the page, leaving a single logo. Each band is a div
-// with overflow hidden, and a fixed gap stays between bands until one is gone.
+// with overflow hidden, and a thin line of footer colour always stays between
+// bands until one is gone. The fan is built here, so its length is set by BANDS.
 (function () {
   var wrap = document.querySelector('[data-footer]');
   if (!wrap) return;
@@ -83,11 +97,26 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var RATIO = 18.7256 / 282.349;   // wordmark height / width
-  var GAP = 0.1;                   // line between bands, as a share of logo height
+  var GAP = 0.1;                   // thin line between bands, as a share of logo height (never wider)
+  var BANDS = 13;                  // how many bands the fan opens with; more bands = a longer animation
   var STAGGER = 0.55;              // how much later the lowest band starts closing
-  var layers = Array.prototype.slice.call(stack.querySelectorAll('.wm-stack__layer'));
-  var upper = layers.slice(0, -1); // every band except the final, full logo
-  var fractions = upper.map(function (el) { return parseFloat(el.style.getPropertyValue('--f')); });
+  // Rebuild the fan with BANDS slices of the logo, each a little taller than the
+  // one above, coloured in steps from purple (top) to teal (the final logo).
+  var template = stack.querySelector('.wm-stack__layer:last-of-type');
+  var defs = stack.querySelector('defs');
+  Array.prototype.slice.call(stack.querySelectorAll('.wm-stack__layer')).forEach(function (el) { if (el !== template) el.remove(); });
+  var P = [149, 66, 255], T = [67, 255, 214], NS = 'http://www.w3.org/2000/svg';
+  function mix(t) { return 'rgb(' + P.map(function (c, k) { return Math.round(c + (T[k] - c) * t); }).join(',') + ')'; }
+  var upper = [], fractions = [];
+  for (var b = 0; b < BANDS; b++) {
+    var grad = document.createElementNS(NS, 'linearGradient');
+    grad.setAttribute('id', 'wm-b' + b); grad.setAttribute('x1', 0); grad.setAttribute('y1', 0); grad.setAttribute('x2', 0); grad.setAttribute('y2', 1);
+    [[0, b / BANDS], [1, (b + 1) / BANDS]].forEach(function (stop) { var st = document.createElementNS(NS, 'stop'); st.setAttribute('offset', stop[0]); st.setAttribute('stop-color', mix(stop[1])); grad.appendChild(st); });
+    defs.appendChild(grad);
+    var layer = b === BANDS - 1 ? template : template.cloneNode(true);
+    layer.querySelector('use').setAttribute('fill', 'url(#wm-b' + b + ')');
+    if (layer !== template) { stack.insertBefore(layer, template); upper.push(layer); fractions.push(0.18 + 0.82 * (b / (BANDS - 1))); }
+  }
   var h = 0, spreadPx = 0, ticking = false;
 
   footer.classList.add('is-scrolly');
@@ -112,7 +141,7 @@
       var start = STAGGER * (i / Math.max(1, upper.length - 1));
       var q = Math.min(1, Math.max(0, (p - start) / (1 - STAGGER)));
       var bandH = fractions[i] * h * (1 - q);
-      var gap = Math.min(GAP * h, bandH);          // full line until the band is nearly gone
+      var gap = Math.min(GAP * h, bandH);          // thin line, until the band is nearly gone
       el.style.height = bandH.toFixed(2) + 'px';
       el.style.marginBottom = gap.toFixed(2) + 'px';
       open += bandH + gap;
@@ -163,14 +192,13 @@
       } else {
         x = viewport.scrollLeft;
       }
-      if (bar) {
-        // Fixed-length bar (the share of the row on screen) that slides, not grows.
-        var trackW = bar.parentNode.clientWidth;
-        var barW = trackW * Math.min(1, visible / total);
-        var progress = distance > 0 ? Math.min(1, x / distance) : 0;
-        bar.style.setProperty('--bar-w', barW.toFixed(1) + 'px');
-        bar.style.setProperty('--bar-x', ((trackW - barW) * progress).toFixed(1) + 'px');
-      }
+      // The purple glow runs over the section's whole time on screen, not just the
+      // pinned part: 0 when its top meets the bottom of the viewport, 1 when its
+      // bottom leaves the top. Purple holds to --glow-a, then fades to black by --glow-b.
+      var r = section.getBoundingClientRect();
+      var g = Math.min(1, Math.max(0, (window.innerHeight - r.top) / (r.height + window.innerHeight)));
+      section.style.setProperty('--glow-a', (50 * g).toFixed(2) + '%');
+      section.style.setProperty('--glow-b', (5 + 95 * g).toFixed(2) + '%');
     }
     function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
 
@@ -180,5 +208,17 @@
     window.addEventListener('resize', measure);
     window.addEventListener('load', measure);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  });
+})();
+
+// News: a story with no image gets one of the five icons, picked at random on each load.
+(function () {
+  var slots = document.querySelectorAll('[data-random-icon] img');
+  if (!slots.length) return;
+  var ICONS = ['icon-belief-ink', 'icon-handoffs', 'icon-jargon', 'icon-waiting', 'icon-rings'];
+  var last = -1;
+  slots.forEach(function (img) {
+    var i; do { i = Math.floor(Math.random() * ICONS.length); } while (i === last);   // no two the same in a row
+    last = i; img.src = 'img/' + ICONS[i] + '.svg';
   });
 })();
